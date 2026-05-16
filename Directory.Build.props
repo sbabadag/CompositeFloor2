@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- 1) lib\ copy (recommended for CI)  2) RSA 2027 install  3) shared extensions folder -->
+    <_RobotOmLib>$(MSBuildThisFileDirectory)lib\Interop.RobotOM.dll</_RobotOmLib>
+    <_RobotOm2027>C:\Program Files\Autodesk\Robot Structural Analysis Professional 2027\Exe\Interop.RobotOM.dll</_RobotOm2027>
+    <_RobotOmShared>C:\Program Files\Common Files\Autodesk Shared\Extensions 2027\Framework\Interop\Interop.RobotOM.dll</_RobotOmShared>
+    <RobotOmInteropPath Condition="'$(RobotOmInteropPath)' == '' and Exists('$(_RobotOmLib)')">$(_RobotOmLib)</RobotOmInteropPath>
+    <RobotOmInteropPath Condition="'$(RobotOmInteropPath)' == '' and Exists('$(_RobotOm2027)')">$(_RobotOm2027)</RobotOmInteropPath>
+    <RobotOmInteropPath Condition="'$(RobotOmInteropPath)' == '' and Exists('$(_RobotOmShared)')">$(_RobotOmShared)</RobotOmInteropPath>
+  </PropertyGroup>
+</Project>

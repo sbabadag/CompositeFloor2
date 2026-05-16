@@ -1,0 +1,105 @@
+<Window x:Class="EU_CompositeFloor.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:EU_CompositeFloor.App.ViewModels"
+        xmlns:ctrl="clr-namespace:EU_CompositeFloor.App.Controls"
+        xmlns:pages="clr-namespace:EU_CompositeFloor.App.Views.Pages"
+        xmlns:conv="clr-namespace:EU_CompositeFloor.App.Converters"
+        Title="EU Composite Floor Design"
+        Height="820"
+        Width="1280"
+        MinHeight="680"
+        MinWidth="1024"
+        WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:DesignShellViewModel/>
+    </Window.DataContext>
+    <Window.Resources>
+        <conv:EnumEqualsConverter x:Key="EnumEquals"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ctrl:NavigationSidebar Grid.Column="0" Grid.Row="0" DataContext="{Binding}"/>
+
+        <Grid Grid.Column="1" Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1.35*"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <ctrl:PlanViewportControl Grid.Row="0" DataContext="{Binding}"/>
+
+            <GridSplitter Grid.Row="1" Height="5" HorizontalAlignment="Stretch"
+                          Background="#CFD8DC" ResizeDirection="Rows"/>
+
+            <Border Grid.Row="2" Background="White" BorderBrush="#CFD8DC" BorderThickness="0,1,0,0">
+                <Grid>
+                    <pages:GeometryPageView DataContext="{Binding}">
+                        <pages:GeometryPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="Geometry"/>
+                        </pages:GeometryPageView.Visibility>
+                    </pages:GeometryPageView>
+                    <pages:LoadCasesPageView DataContext="{Binding}">
+                        <pages:LoadCasesPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="CasesAndCombinations"/>
+                        </pages:LoadCasesPageView.Visibility>
+                    </pages:LoadCasesPageView>
+                    <pages:LoadsPageView DataContext="{Binding}">
+                        <pages:LoadsPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="Loads"/>
+                        </pages:LoadsPageView.Visibility>
+                    </pages:LoadsPageView>
+                    <pages:StaticCalculationsPageView DataContext="{Binding}">
+                        <pages:StaticCalculationsPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="StaticCalculations"/>
+                        </pages:StaticCalculationsPageView.Visibility>
+                    </pages:StaticCalculationsPageView>
+                    <pages:ExtremeResultsPageView DataContext="{Binding}">
+                        <pages:ExtremeResultsPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="ExtremeResults"/>
+                        </pages:ExtremeResultsPageView.Visibility>
+                    </pages:ExtremeResultsPageView>
+                    <pages:DesignPageView DataContext="{Binding}">
+                        <pages:DesignPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="Design"/>
+                        </pages:DesignPageView.Visibility>
+                    </pages:DesignPageView>
+                    <pages:ReportPageView DataContext="{Binding}">
+                        <pages:ReportPageView.Visibility>
+                            <Binding Path="CurrentPage" Converter="{StaticResource EnumEquals}" ConverterParameter="Report"/>
+                        </pages:ReportPageView.Visibility>
+                    </pages:ReportPageView>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ctrl:BusyOverlayControl Grid.Column="0"
+                                 Grid.ColumnSpan="2"
+                                 Grid.Row="0"
+                                 Grid.RowSpan="2"
+                                 Panel.ZIndex="1000"
+                                 DataContext="{Binding}"/>
+
+        <Border Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1"
+                Background="#ECEFF1" BorderBrush="#CFD8DC" BorderThickness="0,1,0,0" Padding="12,8">
+            <Grid>
+                <Button HorizontalAlignment="Left" Content="Help" Style="{StaticResource SecondaryButton}"
+                        Padding="16,6" Width="90"/>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <Button Content="OK" Command="{Binding OkCommand}" Width="90" Margin="0,0,8,0"/>
+                    <Button Content="Cancel" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButton}" Width="90"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

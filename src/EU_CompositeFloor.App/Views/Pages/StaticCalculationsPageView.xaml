@@ -1,0 +1,58 @@
+<UserControl x:Class="EU_CompositeFloor.App.Views.Pages.StaticCalculationsPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="Case:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox Width="120" ItemsSource="{Binding AnalysisCases}" SelectedItem="{Binding SelectedAnalysisCase}"/>
+            </StackPanel>
+            <Button Content="Refresh from Robot" Command="{Binding RefreshResultsCommand}" Margin="0,0,0,8"/>
+            <GroupBox Header="Display">
+                <StackPanel>
+                    <CheckBox Content="Reactions" IsChecked="{Binding ShowReactions}"/>
+                    <CheckBox Content="Displacements" IsChecked="{Binding ShowDisplacements}"/>
+                    <CheckBox Content="include camber" Margin="20,0,0,0" IsChecked="{Binding IncludeCamber}"/>
+                    <CheckBox Content="Internal forces" IsChecked="{Binding ShowInternalForces}"/>
+                    <CheckBox Content="V - shear force" Margin="20,0,0,0" IsChecked="{Binding ShowShear}"/>
+                    <CheckBox Content="M - moment" Margin="20,0,0,0" IsChecked="{Binding ShowMoment}"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <TabControl Grid.Column="1">
+            <TabItem Header="Beam">
+                <DataGrid ItemsSource="{Binding BeamSpanResults}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="140"/>
+                        <DataGridTextColumn Header="Composite" Binding="{Binding Designable}" Width="70"/>
+                        <DataGridTextColumn Header="Span" Binding="{Binding Span}" Width="*"/>
+                        <DataGridTextColumn Header="Vmin" Binding="{Binding Vmin}" Width="70"/>
+                        <DataGridTextColumn Header="Vmax" Binding="{Binding Vmax}" Width="70"/>
+                        <DataGridTextColumn Header="Mmin" Binding="{Binding Mmin}" Width="80"/>
+                        <DataGridTextColumn Header="Mmax" Binding="{Binding Mmax}" Width="80"/>
+                        <DataGridTextColumn Header="Δmin" Binding="{Binding DeltaMin}" Width="70"/>
+                        <DataGridTextColumn Header="Δmax" Binding="{Binding DeltaMax}" Width="70"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Reactions">
+                <DataGrid ItemsSource="{Binding NodalReactions}" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Node" Binding="{Binding Node}" Width="60"/>
+                        <DataGridTextColumn Header="Rz" Binding="{Binding Rz}" Width="*"/>
+                        <DataGridTextColumn Header="Rm" Binding="{Binding Rm}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Displacement"><TextBlock Margin="8" Text="See beam Δmin/Δmax in the Beam tab."/></TabItem>
+            <TabItem Header="Moment"><TextBlock Margin="8" Text="Moment diagram data — from RSA results."/></TabItem>
+            <TabItem Header="Shear"><TextBlock Margin="8" Text="Shear diagram data — from RSA results."/></TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

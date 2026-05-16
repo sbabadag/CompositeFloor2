@@ -1,0 +1,47 @@
+<UserControl x:Class="EU_CompositeFloor.App.Views.Pages.ReportPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.Column="0" Header="Data" Margin="0,0,6,0">
+            <StackPanel>
+                <CheckBox Content="Slab" IsChecked="{Binding ReportSlab}"/>
+                <CheckBox Content="Supports" IsChecked="{Binding ReportSupports}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Column="1" Header="Loads and results" Margin="0,0,6,0">
+            <StackPanel>
+                <CheckBox Content="Cases and combinations" IsChecked="{Binding ReportCases}"/>
+                <CheckBox Content="Loads" IsChecked="{Binding ReportLoads}"/>
+                <CheckBox Content="Extreme values" IsChecked="{Binding ReportExtremeValues}"/>
+                <CheckBox Content="Detailed results" IsChecked="{Binding ReportDetailedResults}"/>
+                <CheckBox Content="Selected load case" IsChecked="{Binding ReportSelectedLoadCase}"/>
+                <ComboBox ItemsSource="{Binding ReportLoadCases}" SelectedItem="{Binding ReportSelectedCase}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Column="2" Header="Design" Margin="0,0,6,0">
+            <StackPanel>
+                <CheckBox Content="Settings" IsChecked="{Binding ReportDesignSettings}"/>
+                <CheckBox Content="Results" IsChecked="{Binding ReportDesignResults}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Column="3" Header="Drawing">
+            <StackPanel>
+                <CheckBox Content="Node numbers" IsChecked="{Binding ReportNodeNumbers}"/>
+                <CheckBox Content="Section" IsChecked="{Binding ReportSection}"/>
+                <CheckBox Content="Supports" IsChecked="{Binding ReportDrawingSupports}"/>
+                <CheckBox Content="Results" IsChecked="{Binding ReportDrawingResults}"/>
+                <CheckBox Content="Studs" IsChecked="{Binding ReportStuds}"/>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</UserControl>

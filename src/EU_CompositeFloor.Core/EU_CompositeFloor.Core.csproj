@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>EU_CompositeFloor.Core</RootNamespace>
+    <AssemblyName>EU_CompositeFloor.Core</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <!-- RSA 2027 robot.exe is x64; match process bitness for COM. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EU_CompositeFloor.Design.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Interop.RobotOM" Condition="Exists('$(RobotOmInteropPath)')">
+      <HintPath>$(RobotOmInteropPath)</HintPath>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

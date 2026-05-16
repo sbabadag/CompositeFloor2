@@ -1,0 +1,25 @@
+<UserControl x:Class="EU_CompositeFloor.App.Views.Pages.LoadCasesPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TabControl Margin="4">
+        <TabItem Header="Load cases">
+            <DataGrid ItemsSource="{Binding LoadCaseMappings}" AutoGenerateColumns="False"
+                      CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="All">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Index" Binding="{Binding Index}" Width="50" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Nature" Binding="{Binding Nature}" Width="140" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="RSA load cases" Binding="{Binding RsaLoadCase, UpdateSourceTrigger=PropertyChanged}" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </TabItem>
+        <TabItem Header="Combinations">
+            <StackPanel Margin="12">
+                <TextBlock TextWrapping="Wrap" Foreground="#455A64">
+                    <Run FontWeight="SemiBold" Text="Design / Pick best:"/>
+                    <Run Text=" always uses the plugin combination CF: 1.35G+1.50Q (1.35×Dead + 1.50×Live). Robot load combinations are not used. Map Dead (D) and Live (L) to DL1/LL1 on the Load cases tab; only those RSA load cases are read."/>
+                </TextBlock>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</UserControl>

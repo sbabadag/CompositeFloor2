@@ -1,0 +1,35 @@
+<UserControl x:Class="EU_CompositeFloor.App.Views.Pages.ExtremeResultsPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="4">
+        <Button DockPanel.Dock="Top" Content="Refresh from Robot" Command="{Binding RefreshResultsCommand}" Margin="0,0,0,8"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0" Header="Beam displacement" Margin="0,0,0,6">
+            <DataGrid ItemsSource="{Binding DisplacementExtremes}" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" Width="80"/>
+                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="100"/>
+                    <DataGridTextColumn Header="x" Binding="{Binding Position}" Width="100"/>
+                    <DataGridTextColumn Header="Case" Binding="{Binding LoadCase}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <GroupBox Grid.Row="1" Header="Internal forces">
+            <DataGrid ItemsSource="{Binding ForceExtremes}" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" Width="80"/>
+                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="100"/>
+                    <DataGridTextColumn Header="x" Binding="{Binding Position}" Width="100"/>
+                    <DataGridTextColumn Header="Case" Binding="{Binding LoadCase}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+    </DockPanel>
+</UserControl>
